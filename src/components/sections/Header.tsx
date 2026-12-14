@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { site } from "../../site.config";
 import { useLocale, useT, type Locale } from "../../lib/i18n";
 import { cn, waLink } from "../../lib/utils";
@@ -33,49 +33,56 @@ function LocaleSwitch({ className }: { className?: string }) {
 
 /**
  * Шапка прячется, когда листают вниз, и плавно возвращается, когда листают вверх.
- * Возле самого верха страницы шапка видна всегда.
+ * Возле самого верха страницы и при открытом меню шапка видна всегда.
+ * Без перерисовки React: на элементе только переключается data-hidden,
+ * а саму анимацию браузер ведёт на видеокарте (см. .site-header в index.css).
  */
-function useHideOnScroll() {
-  const [hidden, setHidden] = useState(false);
+function useHideOnScroll(ref: React.RefObject<HTMLElement | null>, keepVisible: boolean) {
+  const keepRef = useRef(keepVisible);
+  keepRef.current = keepVisible;
   useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
     let lastY = window.scrollY;
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const y = Math.max(0, window.scrollY);
-      const dy = y - lastY;
-      if (y < 120) setHidden(false);
-      else if (dy > 8) setHidden(true);
-      else if (dy < -8) setHidden(false);
-      else return; // мелкое дрожание не считаем, ждём явного движения
-      lastY = y;
+    let travel = 0; // пройдено в текущем направлении
+    let hidden = false;
+    const set = (h: boolean) => {
+      if (h === hidden) return;
+      hidden = h;
+      el.dataset.hidden = String(h);
     };
     const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      // «резинка» у краёв страницы на iPhone не считается прокруткой
+      const y = Math.min(Math.max(0, window.scrollY), max);
+      const dy = y - lastY;
+      lastY = y;
+      if (!dy) return;
+      travel = Math.sign(dy) === Math.sign(travel) ? travel + dy : dy;
+      if (keepRef.current || y < 120) set(false);
+      else if (travel > 12) set(true);
+      else if (travel < -12) set(false);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", onScroll);
-    };
-  }, []);
-  return hidden;
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [ref]);
+  useEffect(() => {
+    if (keepVisible && ref.current) ref.current.dataset.hidden = "false";
+  }, [keepVisible, ref]);
 }
 
 export function Header() {
   const t = useT();
   const [open, setOpen] = useState(false);
-  const hidden = useHideOnScroll() && !open;
+  const headerRef = useRef<HTMLElement>(null);
+  useHideOnScroll(headerRef, open);
   const { center, nav, whatsappDefaultMessage } = site;
   const wa = waLink(center.whatsapp, whatsappDefaultMessage);
   return (
     <header
-      className={cn(
-        "sticky top-0 z-[60] border-b border-border/60 bg-background/85 backdrop-blur-md transition-[translate,opacity] will-change-transform motion-reduce:transition-none",
-        hidden
-          ? "-translate-y-full opacity-0 duration-300 ease-[cubic-bezier(.4,0,1,1)]"
-          : "translate-y-0 opacity-100 duration-700 ease-[cubic-bezier(.22,1,.36,1)]",
-      )}
+      ref={headerRef}
+      data-hidden="false"
+      className="site-header sticky top-0 z-[60] border-b border-border/60 bg-background/85 backdrop-blur-md"
     >
       <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-4 md:h-20 md:px-10">
         <a href="#hero" className="flex items-center gap-2 font-bold" aria-label={center.fullName}>

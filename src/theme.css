@@ -1,0 +1,376 @@
+/*
+  ТЕМА САЙТА (дизайн-система Shyraq).
+  Подключается последней, после index.css, и НЕ лежит в @layer — так она
+  перекрывает утилиты Tailwind без !important.
+
+  Чтобы перекрасить сайт под другой бизнес, обычно достаточно поменять
+  токены в разделе 1 (светлая и тёмная тема):
+    --indigo         главный цвет: шапка, первый экран, финал, главная кнопка на белом
+    --indigo-raised  чуть светлее главного: рамки и наведение на индиго
+    --lime           акцент: кнопки на индиго, штрих под словом, звёзды
+    --on-lime        текст на акценте
+    --lavender / --lavender-strong   светлые карточки
+    --iris           ссылки и иконки на светлом
+    --canvas / --canvas-alt          фоны секций (чередуются)
+  и в разделе 5 — "--glow: 200 242 106" (подсветка в индиго-зонах = цвет --lime в RGB).
+  Шрифт заголовков — --font-display (раздел 1, ниже).
+*/
+
+/* ============ 1. Токены Shyraq (tokens.css) ============ */
+:root, [data-theme="light"] {
+  --canvas: #ffffff;
+  --canvas-alt: #f6f5fc;
+  --surface: #ffffff;
+  --ink: #1b1a3a;
+  --ink-muted: #4d4b6b;
+  --ink-subtle: #6b6987;
+  --line: #e7e5f3;
+  --line-strong: #8b88a6;
+  --indigo: #2a2766;
+  --indigo-raised: #3a3683;
+  --on-indigo: #ffffff;
+  --on-indigo-muted: #c4c1ee;
+  --primary: #2a2766;
+  --primary-hover: #3a3683;
+  --on-primary: #ffffff;
+  --lime: #c8f26a;
+  --lime-hover: #b8e552;
+  --on-lime: #1e1c47;
+  --lavender: #efedff;
+  --lavender-strong: #dcd8fa;
+  --iris: #4b3fd1;
+  --success: #1f7a45;
+  --success-soft: #e2f3e8;
+  --warning: #8a5800;
+  --warning-soft: #fbefcf;
+  --danger: #b3261e;
+  --danger-soft: #fce4e2;
+  --focus: #4b3fd1;
+  --shadow-sm: 0 1px 2px rgba(27, 26, 58, 0.06), 0 2px 6px rgba(27, 26, 58, 0.05);
+  --shadow-md: 0 6px 16px rgba(27, 26, 58, 0.08), 0 2px 4px rgba(27, 26, 58, 0.04);
+  --shadow-lg: 0 20px 48px rgba(27, 26, 58, 0.14), 0 4px 12px rgba(27, 26, 58, 0.06);
+  --sq-shade: 27 26 58;      /* цвет теней (ink) */
+  --glow: 75 63 209;         /* мягкая подсветка каркаса — iris */
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  --canvas: #0f0e1f;
+  --canvas-alt: #15142b;
+  --surface: #1b1a35;
+  --ink: #f1f0fa;
+  --ink-muted: #bdbad6;
+  --ink-subtle: #9a97b8;
+  --line: #2b2a4a;
+  --line-strong: #6e6b90;
+  --indigo: #25225e;
+  --indigo-raised: #332f7a;
+  --on-indigo: #f1f0fa;
+  --on-indigo-muted: #c0bde6;
+  --primary: #c9c4ff;
+  --primary-hover: #dad6ff;
+  --on-primary: #17153a;
+  --lime-hover: #d6f78c;
+  --lavender: #22204a;
+  --lavender-strong: #2e2b5e;
+  --iris: #b3adff;
+  --success: #6fd39a;
+  --success-soft: #183326;
+  --warning: #f2c14e;
+  --warning-soft: #3a3219;
+  --danger: #ff8a80;
+  --danger-soft: #3d1d1c;
+  --focus: #b3adff;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 2px 6px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.45), 0 2px 4px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.55), 0 4px 12px rgba(0, 0, 0, 0.35);
+  --sq-shade: 0 0 0;
+  --glow: 179 173 255;
+  color-scheme: dark;
+}
+/* Без явной темы — как в системе пользователя */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --canvas: #0f0e1f;
+    --canvas-alt: #15142b;
+    --surface: #1b1a35;
+    --ink: #f1f0fa;
+    --ink-muted: #bdbad6;
+    --ink-subtle: #9a97b8;
+    --line: #2b2a4a;
+    --line-strong: #6e6b90;
+    --indigo: #25225e;
+    --indigo-raised: #332f7a;
+    --on-indigo: #f1f0fa;
+    --on-indigo-muted: #c0bde6;
+    --primary: #c9c4ff;
+    --primary-hover: #dad6ff;
+    --on-primary: #17153a;
+    --lime-hover: #d6f78c;
+    --lavender: #22204a;
+    --lavender-strong: #2e2b5e;
+    --iris: #b3adff;
+    --success: #6fd39a;
+    --success-soft: #183326;
+    --warning: #f2c14e;
+    --warning-soft: #3a3219;
+    --danger: #ff8a80;
+    --danger-soft: #3d1d1c;
+    --focus: #b3adff;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 2px 6px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.45), 0 2px 4px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.55), 0 4px 12px rgba(0, 0, 0, 0.35);
+    --sq-shade: 0 0 0;
+    --glow: 179 173 255;
+    color-scheme: dark;
+  }
+}
+:root {
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 36px;
+  --radius-full: 999px;
+  --duration-fast: 140ms;
+  --duration-base: 240ms;
+  --duration-slow: 520ms;
+  --sq-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-display: "Onest Variable", Onest, "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* штрих Mark — форма из компонента Mark */
+  --sq-mark-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 24' preserveAspectRatio='none'%3E%3Cpath d='M4 17C52 8 128 5 236 10' fill='none' stroke='black' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* ============ 2. Мост: имена каркаса → токены Shyraq ============ */
+:root, [data-theme] {
+  --background: var(--canvas);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --muted: var(--lavender);
+  --muted-foreground: var(--ink-muted);
+  --border: var(--line);
+  --primary-foreground: var(--on-primary);
+  --secondary: var(--lavender-strong);
+  --secondary-foreground: var(--ink);
+  --accent: var(--lavender-strong);
+  --accent-foreground: var(--ink);
+  --inverse: var(--indigo);
+  --inverse-foreground: var(--on-indigo);
+  --ring: var(--focus);
+  --font-heading: var(--font-display);
+  --font-body: var(--font-text);
+}
+
+/* ============ 3. База ============ */
+html { background: var(--canvas); }
+body { background: var(--canvas); color: var(--ink); font-family: var(--font-text); }
+::selection { background: var(--lime); color: var(--on-lime); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* Заголовки: Onest 700, плотный трекинг, без курсива (у Onest его нет) */
+.font-display { font-weight: 700; letter-spacing: -0.03em; text-wrap: balance; }
+.font-display.italic { font-family: var(--font-text); font-weight: 400; letter-spacing: 0; text-wrap: pretty; }
+
+/* Текст: абзацы от 16–17px, мелкие подписи не меньше 13px */
+.max-w-xl.text-pretty.text-muted-foreground { font-size: 17px; line-height: 26px; max-width: 60ch; }
+@media (min-width: 48rem) { .max-w-xl.text-pretty.text-muted-foreground { font-size: 19px; line-height: 29px; } }
+.text-xs.text-muted-foreground { font-size: 13px; line-height: 18px; }
+
+/* Мягкая подсветка каркаса — в тонах Shyraq, без белого блика сверху */
+.glow-button {
+  box-shadow: 0 10px 26px -14px rgb(var(--glow) / 0.6), 0 0 32px -12px rgb(var(--glow) / 0.3);
+}
+.glow-panel {
+  box-shadow: 0 0 0 1px rgb(var(--sq-shade) / 0.05), 0 22px 44px -30px rgb(var(--sq-shade) / 0.26), 0 24px 56px -34px rgb(var(--glow) / 0.4);
+}
+
+/* Кнопки: главная — индиго на белом (через --primary), контурная — secondary */
+.border-foreground\/25 { border-width: 1.5px; border-color: var(--line-strong); color: var(--ink); }
+.border-foreground\/25:hover { background: var(--canvas-alt); border-color: var(--ink); }
+a.rounded-full:active, button.rounded-full:active { transform: scale(0.97); }
+
+/* ============ 4. Фоны секций: белый и canvas-alt через одну ============ */
+#about, #directions, #results, #reviews, #contacts { background-color: var(--canvas); }
+#process, #gallery, #teachers, #faq { background-color: var(--canvas-alt); }
+
+/* ============ 5. Индиго-зоны: шапка, первый экран, финал с подвалом ============ */
+header.sticky, #hero, #finale {
+  --background: var(--indigo);
+  --foreground: var(--on-indigo);
+  --muted: var(--indigo-raised);
+  --muted-foreground: var(--on-indigo-muted);
+  --border: var(--indigo-raised);
+  --primary: var(--lime);
+  --primary-hover: var(--lime-hover);
+  --primary-foreground: var(--on-lime);
+  --focus: var(--lime);
+  --ring: var(--lime);
+  --glow: 200 242 106;
+}
+
+/* --- Шапка (NavBar tone="indigo") --- */
+header.sticky { background: var(--indigo); color: var(--on-indigo); -webkit-backdrop-filter: none; backdrop-filter: none; }
+header.sticky a[href="#hero"] > span:first-child {
+  height: auto; padding: 0; border-radius: 0; background: transparent; color: var(--on-indigo);
+  font-family: var(--font-display); font-size: 22px; line-height: 1; font-weight: 700; letter-spacing: -0.03em;
+}
+header.sticky a[href="#hero"] > span + span { color: var(--on-indigo-muted); font-weight: 500; }
+header.sticky nav.rounded-full { background: transparent; border-color: var(--indigo-raised); }
+header.sticky nav.rounded-full a { color: var(--on-indigo-muted); font-size: 15px; font-weight: 600; }
+header.sticky nav.rounded-full a:hover { background: var(--indigo-raised); color: var(--on-indigo); }
+header.sticky [role="group"] button[aria-pressed="true"] { background: var(--on-indigo); color: var(--indigo); box-shadow: none; }
+header.sticky [role="group"] button[aria-pressed="false"]:hover { color: var(--on-indigo); }
+#mobile-menu a { color: var(--on-indigo); }
+
+/* --- Первый экран (Hero на индиго) --- */
+#hero { --card: var(--lavender); }
+#hero .oh, #hero .ohm { background: var(--indigo); color: var(--on-indigo); }
+#hero .oh .h1, #hero .ohm .h1m { color: var(--on-indigo); font-family: var(--font-display); }
+#hero .oh .h1 .l1, #hero .ohm .h1m .l1 { font-weight: 700; }
+#hero .oh .h1 .l2, #hero .ohm .h1m .l2 {
+  display: table; margin: 0 auto; position: relative; isolation: isolate;
+  font-style: normal; font-weight: 700;
+}
+/* Mark — один лаймовый штрих на экран */
+#hero .ohm .h1m { font-size: clamp(36px, 9.6vw, 72px); }
+#hero .oh .h1 .l2::after, #hero .ohm .h1m .l2::after, #finale .font-display.italic::after {
+  content: ""; position: absolute; z-index: -1;
+  left: -0.06em; right: -0.06em; bottom: -0.13em; height: 0.3em;
+  background: var(--lime);
+  -webkit-mask: var(--sq-mark-mask) center / 100% 100% no-repeat;
+  mask: var(--sq-mark-mask) center / 100% 100% no-repeat;
+}
+#hero .oh .sub, #hero .ohm .subm, #hero .oh .trusted, #hero .oh .calm, #hero .ohm .trust-m { color: var(--on-indigo-muted); }
+
+/* кнопки: лаймовая главная, контурная вторая */
+#hero .oh .go { background: var(--lime); color: var(--on-lime); box-shadow: 0 10px 26px -14px rgb(200 242 106 / 0.55), 0 0 32px -12px rgb(200 242 106 / 0.3); transition: background-color var(--duration-fast) var(--sq-ease), transform var(--duration-fast) var(--sq-ease); }
+#hero .oh .go:hover { background: var(--lime-hover); }
+#hero .oh .watch { background: transparent; color: var(--on-indigo); box-shadow: inset 0 0 0 1.5px var(--on-indigo-muted); transition: background-color var(--duration-fast) var(--sq-ease); }
+#hero .oh .watch:hover { background: var(--indigo-raised); box-shadow: inset 0 0 0 1.5px var(--on-indigo); }
+#hero .oh .watch i { background: var(--on-indigo); color: var(--indigo); }
+#hero .oh .btn:active { transform: scale(0.97); }
+
+/* кольцо карточек вокруг портрета */
+#hero .oh .path { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16); }
+#hero .oh .pn.glass { background: linear-gradient(100deg, var(--lavender), var(--surface) 42%, var(--lavender-strong)); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.5), inset 0 -14px 24px rgb(var(--sq-shade) / 0.05); }
+#hero .oh .pn.drk { background: linear-gradient(90deg, #1e1c47, var(--iris) 62%, var(--lavender-strong)); }
+#hero .oh .bk .pn, #hero .oh .bk .pn.tile, #hero .oh .bk .pn.drk { background: var(--indigo-raised) !important; }
+#hero .oh .pn b { color: var(--ink); }
+#hero .oh .pn small { color: var(--ink-muted); }
+#hero .oh .pn i { box-shadow: none; }
+#hero .oh .ic-g { background: var(--lime); }
+#hero .oh .ic-g svg path { fill: var(--on-lime); }
+#hero .oh .ic-p, #hero .oh .ic-b, #hero .oh .ic-t { background: var(--iris); }
+#hero .oh .ic-o, #hero .oh .ic-k { background: var(--indigo); }
+#hero .oh .lines path { stroke: rgb(196 193 238 / 0.38); }
+#hero .oh .lines .pulse { stroke: var(--lime); }
+
+/* карточки на первом экране — «бумажные», светлые в обеих темах */
+#hero .oh .card, #hero .ohm .card-m, #hero .oh .pn {
+  --surface: #ffffff; --lavender: #efedff; --lavender-strong: #dcd8fa;
+  --ink: #1b1a3a; --ink-muted: #4d4b6b; --iris: #4b3fd1; --sq-shade: 27 26 58;
+}
+
+/* парящие лавандовые карточки */
+#hero .oh .card, #hero .ohm .card-m {
+  background: var(--lavender); color: var(--ink);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.06), 0 22px 40px -22px rgb(0 0 0 / 0.45);
+}
+#hero .oh .card h4, #hero .ohm .card-m h4 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+#hero .oh .card p, #hero .ohm .card-m p { color: var(--ink-muted); }
+#hero .oh .wave { background: var(--lavender-strong); }
+#hero .oh .wave b { background: var(--indigo); }
+#hero .oh .stack i { box-shadow: 0 0 0 2px var(--lavender); }
+#hero .oh .stack i.plus { background: var(--surface); color: var(--ink); box-shadow: 0 0 0 2px var(--lavender); }
+
+/* бейдж, звёзды, линии в углах */
+#hero .oh .badge text { fill: var(--on-indigo); }
+#hero .oh .badge .star, #hero .oh .br-star { color: var(--on-indigo); }
+#hero .oh .stars { color: var(--lime); }
+#hero .oh .tl-line, #hero .oh .br-line { background: rgb(196 193 238 / 0.45); }
+
+/* мягкая дуга из индиго в белый — как у Hero в системе */
+#hero::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; z-index: 20; pointer-events: none;
+  height: clamp(28px, 3.9vw, 56px);
+  background: var(--canvas);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 56' preserveAspectRatio='none'%3E%3Cpath d='M0 56V40C240 8 480 0 720 0s480 8 720 40v16z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 56' preserveAspectRatio='none'%3E%3Cpath d='M0 56V40C240 8 480 0 720 0s480 8 720 40v16z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+/* ============ 6. Как проходит обучение — светлая секция, индиго-таймлайн ============ */
+#process {
+  --inverse: var(--canvas-alt);
+  --inverse-foreground: var(--primary);
+  color: var(--ink);
+}
+#process h3 { color: var(--ink); }
+
+/* ============ 7. Направления — карточки программ ============ */
+#directions .glow-panel { border-radius: var(--radius-lg); }
+#directions .bg-inverse { --glow: 75 63 209; }
+#directions .bg-inverse a { color: var(--lime); }
+#directions .bg-accent { background-color: var(--lavender); color: var(--ink); }
+#directions .bg-secondary { background-color: var(--lavender-strong); color: var(--ink); }
+#directions .bg-card { background-color: var(--surface); color: var(--ink); }
+#directions .bg-accent a, #directions .bg-secondary a, #directions .bg-card a { color: var(--iris); }
+#directions .glow-panel p { opacity: 1; }
+#directions .bg-inverse p { color: var(--on-indigo-muted); }
+#directions .bg-accent p, #directions .bg-secondary p, #directions .bg-card p { color: var(--ink-muted); }
+
+/* ============ 8. Фото центра ============ */
+#gallery .rounded-2xl { border-radius: var(--radius-lg); }
+#gallery li svg { color: var(--iris); }
+
+/* ============ 9. Результаты учеников ============ */
+#results .rounded-\[28px\].bg-card { background: var(--lavender); border-radius: var(--radius-lg); }
+#results .rounded-\[28px\].bg-card .bg-muted { background: var(--lavender-strong); color: var(--iris); }
+#results .rounded-\[28px\].bg-card .group-hover\:text-foreground { color: var(--iris); font-size: 13px; }
+#results .bg-gradient-to-t.from-black\/80 { background-image: linear-gradient(to top, rgb(27 26 58 / 0.86), rgb(27 26 58 / 0.35) 55%, transparent); }
+#results .bg-white\/85, .fixed .bg-white\/85 { background: color-mix(in srgb, var(--surface) 90%, transparent); }
+#results .text-\[\#141414\] { color: var(--ink); }
+#results .bg-\[\#141414\]\/80 { background: color-mix(in srgb, var(--indigo) 90%, transparent); color: var(--on-indigo); }
+/* окно истории ученика */
+.fixed .rounded-\[32px\].bg-card .rounded-\[24px\].bg-muted { background: var(--lavender); }
+
+/* ============ 10. Преподаватели ============ */
+#teachers .glow-panel { border-radius: var(--radius-lg); }
+@media (min-width: 48rem) {
+  #teachers .glow-panel { box-shadow: 12px 12px 0 var(--lavender-strong); }
+}
+#teachers .group .font-bold { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; }
+
+/* ============ 11. Отзывы — лавандовые карточки ============ */
+#reviews figure { background: var(--lavender); border-color: transparent; box-shadow: none; border-radius: var(--radius-lg); }
+#reviews figure .bg-accent { background: var(--lavender-strong); }
+#reviews figure [aria-label^="Оценка"] { color: var(--iris); }
+#reviews blockquote { font-size: 16px; line-height: 24px; }
+
+/* ============ 12. Вопросы, контакты, о центре ============ */
+#faq .text-\[15px\].text-muted-foreground { font-size: 17px; line-height: 26px; }
+#contacts .bg-muted { background: var(--lavender); color: var(--iris); }
+#about .rounded-xl { border-radius: var(--radius-md); box-shadow: 0 18px 40px -22px rgb(var(--sq-shade) / 0.45); }
+
+/* ============ 13. Финал и подвал — CTA-баннер и подвал на индиго ============ */
+#finale { --sq-finale-top: var(--indigo); --sq-finale-bottom: var(--indigo); color: var(--on-indigo); }
+#finale .md\:items-end > div:first-child { container-type: inline-size; }
+#finale .font-display.italic {
+  display: inline-block; position: relative; isolation: isolate; white-space: nowrap;
+  font-family: var(--font-display); font-style: normal; font-weight: 700; letter-spacing: -0.035em;
+  font-size: min(13.2cqw, 132px); line-height: 1;
+}
+#finale a.bg-\[\#f4efe6\] { background: var(--lime); color: var(--on-lime); box-shadow: 0 10px 26px -14px rgb(200 242 106 / 0.55), 0 0 32px -12px rgb(200 242 106 / 0.3); }
+#finale a.bg-\[\#f4efe6\]:hover { background: var(--lime-hover); }
+/* небо картины подтянуто к индиго, свет фонарика не трогаем */
+#finale div.relative:has(> img)::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 58%; pointer-events: none;
+  background: linear-gradient(var(--indigo) 30%, transparent);
+  mix-blend-mode: color; opacity: 0.6;
+}
+#finale .opacity-50, #finale .opacity-60, #finale .opacity-70 { opacity: 1; color: var(--on-indigo-muted); }
+#finale .text-xs { font-size: 13px; line-height: 18px; }
+#finale footer a:hover { color: var(--on-indigo); text-underline-offset: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  a.rounded-full:active, button.rounded-full:active, #hero .oh .btn:active { transform: none; }
+}

@@ -149,7 +149,9 @@ export function OrbitHero({
     root.classList.toggle("still", automated);
 
     const R = 339;
-    const STRIP_DEG = 3.4;
+    // На телефоне каждая карточка — один плоский элемент: изгиб по дуге там не виден,
+    // а сотни полосок в 3D и давали лаги при прокрутке.
+    const STRIP_DEG = wide ? 3.4 : 360;
     const degPerSec = 360 / ringSeconds;
     const rad = Math.PI / 180;
 

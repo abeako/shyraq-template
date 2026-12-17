@@ -9,6 +9,9 @@ import { ArrowRight } from "../icons";
  * в цвет подвала; если нет — нарисованная ночная сцена (SVG).
  * Цвета сцены берутся из темы: --sq-finale-top / --sq-finale-bottom.
  */
+/** ссылка подвала: на телефоне — «пилюля» в ряду, на компьютере — обычная строка списка */
+const ROW_LINK =
+  "inline-flex min-h-10 items-center rounded-full bg-white/8 px-4 hover:underline lg:min-h-0 lg:rounded-none lg:bg-transparent lg:px-0 lg:py-1";
 const TOP = "var(--sq-finale-top, #142c4d)";
 const BOTTOM = "var(--sq-finale-bottom, #0e1722)";
 
@@ -132,37 +135,44 @@ export function Finale() {
           </div>
         )}
         <div className="relative z-10 -mt-20 px-5 pb-28 md:-mt-36 md:px-12 md:pb-10">
-          <div className="mx-auto grid w-full max-w-[1360px] gap-8 text-sm sm:grid-cols-2 lg:grid-cols-4">
-            <div className="flex flex-col gap-2">
+          <div className="mx-auto grid w-full max-w-[1360px] grid-cols-2 gap-x-6 gap-y-7 text-sm lg:grid-cols-4 lg:gap-8">
+            <div className="col-span-2 flex flex-col gap-2 lg:col-span-1">
               <span className="text-lg font-bold">{center.fullName}</span>
               <span className="opacity-70">
                 {center.city}, {center.address}
               </span>
             </div>
-            <nav aria-label="Разделы в подвале" className="flex flex-col gap-1">
+            <nav aria-label="Разделы в подвале" className="col-span-2 flex flex-col gap-1 lg:col-span-1">
               <span className="mb-1 font-semibold opacity-60">{ui.footerSections}</span>
-              {nav.map((l) => (
-                <a key={l.href} href={l.href} className="py-1 hover:underline">
-                  {t(l.label)}
-                </a>
-              ))}
+              {/* на телефоне ссылки идут рядами, а не длинным столбиком */}
+              <div className="flex flex-wrap gap-2 lg:flex-col lg:gap-0">
+                {nav.map((l) => (
+                  <a key={l.href} href={l.href} className={ROW_LINK}>
+                    {t(l.label)}
+                  </a>
+                ))}
+              </div>
             </nav>
-            <div className="flex flex-col gap-1">
+            <div className="col-span-2 flex flex-col gap-1 lg:col-span-1">
               <span className="mb-1 font-semibold opacity-60">{ui.footerSocial}</span>
-              <a href={center.instagramUrl} {...ext} className="py-1 hover:underline">
-                Instagram
-              </a>
-              <a href={waLink(center.whatsapp)} {...ext} className="py-1 hover:underline">
-                WhatsApp
-              </a>
-              <a href={center.twoGisUrl} {...ext} className="py-1 hover:underline">
-                {ui.twoGis}
-              </a>
+              <div className="flex flex-wrap gap-2 lg:flex-col lg:gap-0">
+                <a href={center.instagramUrl} {...ext} className={ROW_LINK}>
+                  Instagram
+                </a>
+                <a href={waLink(center.whatsapp)} {...ext} className={ROW_LINK}>
+                  WhatsApp
+                </a>
+                <a href={center.twoGisUrl} {...ext} className={ROW_LINK}>
+                  {ui.twoGis}
+                </a>
+              </div>
             </div>
-            <div className="flex flex-col gap-1">
+            <div className="col-span-2 flex flex-col gap-1 lg:col-span-1">
               <span className="mb-1 font-semibold opacity-60">{ui.footerContacts}</span>
-              <span className="py-1">{center.phoneDisplay}</span>
-              <span className="py-1">{center.hours}</span>
+              <div className="flex flex-wrap gap-x-6 lg:flex-col">
+                <span className="py-1">{center.phoneDisplay}</span>
+                <span className="py-1">{center.hours}</span>
+              </div>
             </div>
           </div>
           <p className="mx-auto mt-10 w-full max-w-[1360px] text-xs opacity-50">

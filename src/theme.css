@@ -240,6 +240,9 @@ header.sticky [role="group"] button[aria-pressed="false"]:hover { color: var(--o
   -webkit-mask: var(--sq-mark-mask) center / 100% 100% no-repeat;
   mask: var(--sq-mark-mask) center / 100% 100% no-repeat;
 }
+/* штрих прорисовывается слева направо после появления заголовка */
+#hero .oh .h1 .l2::after, #hero .ohm .h1m .l2::after { transform-origin: left center; animation: sq-mark 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.95s both; }
+@keyframes sq-mark { from { transform: scaleX(0); } to { transform: none; } }
 #hero .oh .sub, #hero .ohm .subm, #hero .oh .trusted, #hero .oh .calm, #hero .ohm .trust-m { color: var(--on-indigo-muted); }
 
 /* кнопки: лаймовая главная, контурная вторая */
@@ -288,15 +291,6 @@ header.sticky [role="group"] button[aria-pressed="false"]:hover { color: var(--o
 #hero .oh .badge .star, #hero .oh .br-star { color: var(--on-indigo); }
 #hero .oh .stars { color: var(--lime); }
 #hero .oh .tl-line, #hero .oh .br-line { background: rgb(196 193 238 / 0.45); }
-
-/* мягкая дуга из индиго в белый — как у Hero в системе */
-#hero::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; z-index: 20; pointer-events: none;
-  height: clamp(28px, 3.9vw, 56px);
-  background: var(--canvas);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 56' preserveAspectRatio='none'%3E%3Cpath d='M0 56V40C240 8 480 0 720 0s480 8 720 40v16z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 56' preserveAspectRatio='none'%3E%3Cpath d='M0 56V40C240 8 480 0 720 0s480 8 720 40v16z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
-}
 
 /* ============ 6. Как проходит обучение — светлая секция, индиго-таймлайн ============ */
 #process {

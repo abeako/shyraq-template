@@ -20,8 +20,14 @@ import avatar2 from "./assets/hero/avatar-2.jpg";
 import avatar3 from "./assets/hero/avatar-3.jpg";
 import step1 from "./assets/process/step-1.webp";
 import step2 from "./assets/process/step-2.webp";
-import step3 from "./assets/process/step-3.webp";
-import step4 from "./assets/process/step-4.webp";
+import stepLesson from "./assets/center/lesson.webp";
+import stepTest from "./assets/center/test.webp";
+import classTeam from "./assets/center/laptops.webp";
+import photoFacade from "./assets/center/facade.webp";
+import photoEntrance from "./assets/center/entrance.webp";
+import photoClass from "./assets/center/class.webp";
+import photoReception from "./assets/center/reception.webp";
+import photoStudents from "./assets/center/students.webp";
 import teacher1 from "./assets/teachers/teacher-1.webp";
 import teacher2 from "./assets/teachers/teacher-2.webp";
 import teacher3 from "./assets/teachers/teacher-3.webp";
@@ -145,7 +151,7 @@ export const site = {
     link: "Почему родители выбирают нас" as Text,
     linkHref: "#reviews",
     /** 6 фото вокруг текста: строка — заглушка с подписью, или импорт картинки */
-    photos: ["Фасад", "Класс", "Занятие", "Ресепшн", "Ученики", "Пробный тест"] as string[],
+    photos: [photoFacade, photoClass, classTeam, photoReception, photoStudents, photoEntrance] as string[],
   },
 
   process: {
@@ -172,14 +178,14 @@ export const site = {
         text: "Три занятия в неделю. Домашние задания проверяем вручную и разбираем ошибки на следующем уроке.",
         fact: "3 раза в неделю",
         photo: "Занятие",
-        image: step3,
+        image: stepLesson,
       },
       {
         title: "Пробные тесты",
         text: "Раз в месяц — пробный ҰБТ или IELTS в формате экзамена. Результат и рекомендации получают родители.",
         fact: "каждый месяц",
         photo: "Пробный тест",
-        image: step4,
+        image: stepTest,
       },
     ] as { title: Text; text: Text; fact: Text; photo: string; image?: string }[],
   },
@@ -191,6 +197,8 @@ export const site = {
     items: [
       {
         id: "ubt",
+        /** короткие факты-плашки на карточке */
+        tags: ["9–11 классы", "Пробный ҰБТ раз в месяц"],
         title: "Подготовка к ҰБТ",
         description: "Математика, история Казахстана, профильные предметы. 9–11 классы.",
         message: "Здравствуйте! Хочу узнать про подготовку к ҰБТ.",
@@ -199,6 +207,8 @@ export const site = {
       },
       {
         id: "ielts",
+        /** короткие факты-плашки на карточке */
+        tags: ["Elementary → 7.0+", "Speaking-клуб"],
         title: "IELTS и английский",
         description: "От Elementary до 7.0+. Все четыре части экзамена.",
         message: "Здравствуйте! Хочу узнать про группы IELTS.",
@@ -207,6 +217,8 @@ export const site = {
       },
       {
         id: "nis",
+        /** короткие факты-плашки на карточке */
+        tags: ["5–7 классы", "Тесты в формате НИШ"],
         title: "Поступление в НИШ и БИЛ",
         description: "Математика, логика и языки. 5–7 классы.",
         message: "Здравствуйте! Хочу узнать про подготовку к поступлению в НИШ и БИЛ.",
@@ -215,6 +227,8 @@ export const site = {
       },
       {
         id: "trial",
+        /** короткие факты-плашки на карточке */
+        tags: ["Бесплатно", "40 минут"],
         title: "Пробный урок",
         description: "Определим уровень и подберём группу по любому направлению.",
         message: "Здравствуйте! Хочу записаться на пробный урок.",
@@ -228,6 +242,9 @@ export const site = {
       message: string;
       linkLabel: Text;
       tone: "a" | "b" | "c" | "d";
+      tags?: Text[];
+      /** иконка: ubt, ielts, nis, trial (по умолчанию берётся по id) */
+      icon?: string;
       image?: string;
     }[],
   },
@@ -236,7 +253,7 @@ export const site = {
     title: "Как выглядит центр" as Text,
     subtitle: "Фото из 2ГИС и Instagram центра." as Text,
     /** строка — заглушка с подписью, или импорт картинки */
-    photos: ["Фасад", "Вход", "Класс", "Занятие", "Ресепшн", "Второй класс", "Ученики"] as string[],
+    photos: [photoFacade, photoEntrance, photoClass, stepLesson, photoReception, stepTest, photoStudents] as string[],
   },
 
   results: {

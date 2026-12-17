@@ -4,11 +4,12 @@ import { useReducedMotion } from "../../lib/hooks";
 import { clamp } from "../../lib/utils";
 import { Section, SectionHeader } from "../ui/section";
 import { Photo } from "../ui/photo";
+import { Reveal } from "../ui/reveal";
 import { ArrowLeft, ArrowRight, Calendar, MessageSquare, Star } from "../icons";
 
 /*
  * Smear Carousel: бесконечная лента фото, едет сама; карточки по краям
- * поворачиваются в 3D, сжимаются и размываются. Наведение/касание — пауза,
+ * чуть поворачиваются и уменьшаются. Наведение/касание — пауза,
  * мышью можно тянуть. Лента работает только пока секция на экране.
  */
 
@@ -58,12 +59,12 @@ function SmearCarousel({ photos }: { photos: string[] }) {
         if (!el) return;
         const d = clamp((centers[i] - sl - half) / half, -1.4, 1.4);
         const k = clamp(Math.abs(d) - 0.25, 0, 1.2);
-        const key = k.toFixed(3) + (d < 0 ? "-" : "+");
+        const key = k.toFixed(2) + (d < 0 ? "-" : "+");
         if (last[i] === key) return;
         last[i] = key;
-        el.style.transform = `perspective(900px) rotateY(${-Math.sign(d) * k * 38}deg) scaleX(${1 - k * 0.3})`;
-        el.style.filter = k > 0 ? `blur(${k * 2.5}px)` : "";
-        el.style.opacity = String(1 - k * 0.35);
+        // лёгкий наклон по краям; без blur — размытие в каждом кадре и тормозило ленту
+        el.style.transform = `perspective(1200px) rotateY(${(-Math.sign(d) * k * 10).toFixed(2)}deg) scale(${(1 - k * 0.08).toFixed(4)})`;
+        el.style.opacity = (1 - k * 0.25).toFixed(3);
       });
     };
     const wrap = () => {
@@ -221,6 +222,7 @@ export function Gallery() {
   return (
     <Section id="gallery" name="Фото и цифры доверия" source="Smear Carousel" className="overflow-hidden bg-muted py-16 md:py-28">
       <div className="mx-auto mb-10 max-w-[1280px] px-5 md:mb-14 md:px-20">
+        <Reveal from="zoom">
         <SectionHeader title={gallery.title} subtitle={gallery.subtitle}>
           <ul className="mt-2 flex flex-wrap justify-center gap-2">
             {chips.map(({ icon: Icon, text }) => (
@@ -234,8 +236,11 @@ export function Gallery() {
             ))}
           </ul>
         </SectionHeader>
+        </Reveal>
       </div>
-      <SmearCarousel photos={gallery.photos} />
+      <Reveal from="right" delay={150} duration={1100}>
+        <SmearCarousel photos={gallery.photos} />
+      </Reveal>
     </Section>
   );
 }

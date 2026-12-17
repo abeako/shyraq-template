@@ -6,6 +6,7 @@ import { cn, waLink } from "../../lib/utils";
 import { Section, SectionHeader } from "../ui/section";
 import { Glow } from "../ui/glow";
 import { ButtonLink } from "../ui/button";
+import { Reveal } from "../ui/reveal";
 import { ArrowRight, GraduationCap, Play, Quote, TrendingUp, User, X } from "../icons";
 
 /*
@@ -73,7 +74,7 @@ function CardDeal({ count, render, className }: { count: number; render: (i: num
   }, [mode, count, reduced]);
 
   return (
-    <div ref={gridRef} className={cn("relative grid grid-cols-1 gap-5 sm:grid-cols-2 md:gap-7 lg:grid-cols-3", className)}>
+    <div ref={gridRef} className={cn("relative grid grid-cols-2 gap-3 sm:gap-5 md:gap-7 lg:grid-cols-3", className)}>
       {Array.from({ length: count }, (_, i) => {
         const o = offsets[i] ?? { x: 0, y: 0 };
         const tilt = TILTS[i % TILTS.length];
@@ -127,7 +128,7 @@ function StudentPhoto({ r, className }: { r: Result; className?: string }) {
       )}
     >
       <User className="absolute bottom-[-6%] size-[78%] text-foreground/10" strokeWidth={1} aria-hidden="true" />
-      <span className="relative font-display text-6xl font-semibold text-foreground/25">{initials(r.name)}</span>
+      <span className="relative font-display text-4xl font-semibold text-foreground/25 sm:text-6xl">{initials(r.name)}</span>
     </div>
   );
 }
@@ -140,50 +141,51 @@ function ResultCard({ r, onOpen }: { r: Result; onOpen: () => void }) {
       type="button"
       onClick={onOpen}
       aria-haspopup="dialog"
-      className="group block w-full overflow-hidden rounded-[28px] bg-card text-left glow-panel transition-transform duration-300 hover:-translate-y-1.5"
+      className="group block w-full overflow-hidden rounded-[28px] bg-card text-left glow-panel transition-transform duration-300 hover:-translate-y-1.5 active:scale-[0.98]"
     >
       <div className="relative aspect-[4/5] overflow-hidden">
         <div className="size-full transition-transform duration-700 ease-out group-hover:scale-[1.04]">
           <StudentPhoto r={r} />
         </div>
         <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-black/80 via-black/35 to-transparent" />
-        <span className="absolute top-4 left-4 rounded-full bg-white/85 px-3 py-1.5 text-xs font-bold text-[#141414] backdrop-blur">
+        <span className="absolute top-2.5 left-2.5 rounded-full bg-white/85 px-2 py-1 text-[11px] font-bold text-[#141414] sm:top-4 sm:left-4 sm:px-3 sm:py-1.5 sm:text-xs">
           {r.exam}
         </span>
         {g ? (
-          <span className="absolute top-4 right-4 inline-flex items-center gap-1 rounded-full bg-[#141414]/80 px-3 py-1.5 text-xs font-bold text-white backdrop-blur">
+          <span className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 rounded-full bg-[#141414]/80 px-2 py-1 text-[11px] font-bold text-white sm:top-4 sm:right-4 sm:px-3 sm:py-1.5 sm:text-xs">
             <TrendingUp className="size-3.5" aria-hidden="true" />+{g}
-            {r.unit ? ` ${r.unit}` : ""}
+            <span className="hidden sm:inline">{r.unit ? ` ${r.unit}` : ""}</span>
           </span>
         ) : null}
         {r.video ? (
-          <span className="absolute top-1/2 left-1/2 flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-[#141414] shadow-xl backdrop-blur transition-transform group-hover:scale-110">
+          <span className="absolute top-1/2 left-1/2 flex size-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-[#141414] shadow-xl transition-transform group-hover:scale-110 sm:size-16">
             <Play className="ml-1 size-6 fill-current" aria-hidden="true" />
           </span>
         ) : null}
-        <div className="absolute inset-x-0 bottom-0 p-5 text-white">
+        <div className="absolute inset-x-0 bottom-0 p-3 text-white sm:p-5">
           <p className="flex items-end gap-2">
-            <span className="font-display text-[56px] leading-none font-semibold tracking-tight">{r.score}</span>
-            <span className="pb-1.5 text-sm opacity-80">
+            <span className="font-display text-[34px] leading-none font-semibold tracking-tight sm:text-[56px]">{r.score}</span>
+            <span className="pb-1 text-xs opacity-80 sm:pb-1.5 sm:text-sm">
               {ui.scoreOf} {r.max}
             </span>
           </p>
-          <p className="mt-3 text-lg leading-tight font-semibold">{r.name}</p>
-          <p className="text-sm opacity-80">{r.school}</p>
+          <p className="mt-2 text-sm leading-tight font-semibold sm:mt-3 sm:text-lg">{r.name}</p>
+          <p className="truncate text-xs opacity-80 sm:text-sm">{r.school}</p>
         </div>
       </div>
-      <div className="flex items-center gap-3 p-5">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-muted">
+      <div className="flex items-center gap-3 p-3 sm:p-5">
+        <span className="hidden size-10 shrink-0 items-center justify-center rounded-full bg-muted sm:flex">
           <GraduationCap className="size-5" aria-hidden="true" />
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-[15px] font-semibold">{r.admitted}</span>
-          <span className="block truncate text-xs text-muted-foreground">
+          <span className="block truncate text-[13px] font-semibold sm:text-[15px]">{r.admitted}</span>
+          <span className="hidden truncate text-xs text-muted-foreground sm:block">
             {r.program ? `${r.program} · ` : ""}
             {ui.graduate} {r.year}
           </span>
         </span>
-        <span className="shrink-0 text-xs font-semibold text-muted-foreground transition-colors group-hover:text-foreground">{ui.story}</span>
+        <span className="hidden shrink-0 text-xs font-semibold text-muted-foreground transition-colors group-hover:text-foreground sm:inline">{ui.story}</span>
+        <ArrowRight className="size-4 shrink-0 text-muted-foreground sm:hidden" aria-hidden="true" />
       </div>
     </button>
   );
@@ -221,7 +223,7 @@ function StoryModal({ r, onClose }: { r: Result | null; onClose: () => void }) {
   return createPortal(
     <div
       className={cn(
-        "fixed inset-0 z-[100] flex items-end justify-center bg-black/55 p-0 backdrop-blur-sm transition-opacity duration-300 sm:items-center sm:p-6",
+        "fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4 transition-opacity duration-300 sm:p-6",
         shown ? "opacity-100" : "opacity-0",
       )}
       onMouseDown={(e) => e.target === e.currentTarget && onClose()}
@@ -231,8 +233,8 @@ function StoryModal({ r, onClose }: { r: Result | null; onClose: () => void }) {
         aria-modal="true"
         aria-labelledby={titleId}
         className={cn(
-          "relative grid max-h-[92svh] w-full max-w-[980px] overflow-y-auto rounded-t-[32px] bg-card shadow-2xl transition-[transform,opacity] duration-500 ease-[cubic-bezier(.16,1,.3,1)] sm:rounded-[32px] md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]",
-          shown ? "translate-y-0 scale-100 opacity-100" : "translate-y-8 scale-[0.97] opacity-0",
+          "relative grid max-h-[78svh] w-full max-w-[420px] overflow-y-auto overscroll-contain rounded-[28px] bg-card shadow-2xl transition-[transform,opacity] duration-500 ease-[cubic-bezier(.16,1,.3,1)] md:max-h-[92svh] md:max-w-[980px] md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:rounded-[32px]",
+          shown ? "translate-y-0 scale-100 opacity-100" : "translate-y-6 scale-90 opacity-0",
         )}
       >
         <button
@@ -240,11 +242,11 @@ function StoryModal({ r, onClose }: { r: Result | null; onClose: () => void }) {
           type="button"
           onClick={onClose}
           aria-label="Закрыть"
-          className="absolute top-4 right-4 z-10 flex size-11 items-center justify-center rounded-full bg-background/90 shadow-md backdrop-blur transition-colors hover:bg-muted"
+          className="absolute top-3 right-3 z-10 flex size-11 items-center justify-center rounded-full bg-background/90 shadow-md transition-colors hover:bg-muted md:top-4 md:right-4"
         >
           <X className="size-5" aria-hidden="true" />
         </button>
-        <div className="p-3 sm:p-4">
+        <div className="hidden p-4 md:block">
           <div className="relative overflow-hidden rounded-[24px] bg-muted p-2 glow-panel">
             <div className="aspect-[4/5] overflow-hidden rounded-[18px]">
               {r.video ? (
@@ -255,34 +257,44 @@ function StoryModal({ r, onClose }: { r: Result | null; onClose: () => void }) {
             </div>
           </div>
         </div>
-        <div className="flex flex-col gap-6 px-6 pt-2 pb-8 sm:px-8 md:py-10 md:pr-12">
+        <div className="flex flex-col gap-4 p-5 md:gap-6 md:px-8 md:py-10 md:pr-12">
           <div className="flex flex-wrap gap-2 pr-12">
             <span className="rounded-full bg-primary px-3 py-1 text-xs font-bold text-primary-foreground">{r.exam}</span>
             <span className="rounded-full bg-muted px-3 py-1 text-xs font-semibold">
               {ui.graduateCap} {r.year}
             </span>
           </div>
-          <div>
-            <h3 id={titleId} className="font-display text-[34px] leading-[1.05] font-semibold tracking-tight md:text-[44px]">
-              {r.name}
-            </h3>
-            <p className="mt-1 text-muted-foreground">{r.school}</p>
+          <div className="flex items-center gap-3">
+            {/* на телефоне вместо большого фото — маленький кружок рядом с именем */}
+            <div className="size-16 shrink-0 overflow-hidden rounded-2xl md:hidden">
+              {r.video ? (
+                <video src={r.video} poster={r.photo} controls playsInline preload="metadata" className="size-full bg-black object-cover" />
+              ) : (
+                <StudentPhoto r={r} className="[&>span]:text-2xl" />
+              )}
+            </div>
+            <div className="min-w-0">
+              <h3 id={titleId} className="font-display text-[24px] leading-[1.05] font-semibold tracking-tight md:text-[44px]">
+                {r.name}
+              </h3>
+              <p className="mt-1 text-sm text-muted-foreground md:text-base">{r.school}</p>
+            </div>
           </div>
           <div className="grid grid-cols-3 gap-2 rounded-2xl bg-muted p-2">
             <div className="rounded-xl p-3">
               <p className="text-xs text-muted-foreground">{ui.storyDiagnostics}</p>
-              <p className="mt-1 text-2xl font-semibold">{r.from || "—"}</p>
+              <p className="mt-1 text-xl font-semibold md:text-2xl">{r.from || "—"}</p>
             </div>
             <div className="rounded-xl bg-card p-3 shadow-sm">
               <p className="text-xs text-muted-foreground">{ui.storyExam}</p>
-              <p className="mt-1 text-2xl font-semibold">
+              <p className="mt-1 text-xl font-semibold md:text-2xl">
                 {r.score}
                 <span className="text-sm font-normal text-muted-foreground"> / {r.max}</span>
               </p>
             </div>
             <div className="rounded-xl p-3">
               <p className="text-xs text-muted-foreground">{ui.storyGrowth}</p>
-              <p className="mt-1 text-2xl font-semibold">{g ? `+${g}` : "—"}</p>
+              <p className="mt-1 text-xl font-semibold md:text-2xl">{g ? `+${g}` : "—"}</p>
             </div>
           </div>
           <div className="flex items-start gap-3">
@@ -296,9 +308,9 @@ function StoryModal({ r, onClose }: { r: Result | null; onClose: () => void }) {
               </p>
             </div>
           </div>
-          <blockquote className="relative rounded-2xl border border-border p-5 pt-7">
+          <blockquote className="relative rounded-2xl border border-border p-4 pt-6 md:p-5 md:pt-7">
             <Quote className="absolute -top-3 left-5 size-6 rounded-full bg-card p-1 text-muted-foreground" aria-hidden="true" />
-            <p className="font-display text-lg leading-relaxed italic md:text-xl">{r.story}</p>
+            <p className="font-display text-base leading-relaxed italic md:text-xl">{r.story}</p>
           </blockquote>
           <ButtonLink href={waLink(center.whatsapp, whatsappDefaultMessage)} external className="self-start">
             {ui.storyCta}
@@ -327,7 +339,9 @@ export function Results() {
       <Glow className="top-[18%] left-[-12%]" />
       <Glow className="right-[-14%] bottom-[2%]" strength={0.15} />
       <div className="mx-auto flex max-w-[1180px] flex-col gap-10 md:gap-14">
-        <SectionHeader title={results.title} subtitle={results.subtitle} />
+        <Reveal from="zoom">
+          <SectionHeader title={results.title} subtitle={results.subtitle} />
+        </Reveal>
         <CardDeal count={results.items.length} render={(i) => <ResultCard r={results.items[i]} onOpen={() => setOpen(i)} />} />
       </div>
       <StoryModal r={open === null ? null : results.items[open]} onClose={close} />

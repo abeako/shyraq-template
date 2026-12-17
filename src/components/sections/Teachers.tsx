@@ -4,6 +4,7 @@ import { Section, SectionHeader } from "../ui/section";
 import { Glow } from "../ui/glow";
 import { PhotoPlaceholder } from "../ui/photo";
 import { Instagram } from "../icons";
+import { Reveal } from "../ui/reveal";
 
 function TeacherCard({ name, role, detail, instagram, photo }: { name: string; role: string; detail?: string; instagram?: string; photo?: string }) {
   return (
@@ -53,17 +54,20 @@ export function Teachers() {
     >
       <Glow className="top-[25%] right-[-10%]" strength={0.17} />
       <div className="mx-auto flex max-w-[1280px] flex-col gap-10 md:gap-14">
-        <SectionHeader title={teachers.title} subtitle={teachers.subtitle} />
+        <Reveal from="zoom">
+          <SectionHeader title={teachers.title} subtitle={teachers.subtitle} />
+        </Reveal>
         <div className="grid grid-cols-2 gap-x-3 gap-y-8 md:grid-cols-4 md:gap-6">
           {teachers.items.map((p, i) => (
+            <Reveal key={i} from={i % 2 ? "tiltR" : "tilt"} delay={(i % 4) * 130} duration={1000}>
             <TeacherCard
-              key={i}
               name={p.name}
               role={t(p.role)}
               detail={p.detail ? t(p.detail) : undefined}
               instagram={p.instagram}
               photo={p.photo}
             />
+            </Reveal>
           ))}
         </div>
       </div>
